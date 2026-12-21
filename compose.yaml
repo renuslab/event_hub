@@ -3,10 +3,16 @@ services:
     image: postgres:latest
     container_name: C24_eventhub_db
     restart: unless-stopped
+    # environment:
+    #   POSTGRES_DB: C24_eventhub
+    #   POSTGRES_USER: C24_eventhub_user
+    #   POSTGRES_PASSWORD: C24_eventhub_password
+
     environment:
-      POSTGRES_DB: C24_eventhub
-      POSTGRES_USER: C24_eventhub_user
-      POSTGRES_PASSWORD: C24_eventhub_password
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
     ports:
       - "5432:5432"
     volumes:
