@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: C24_eventhub_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: C24_eventhub
+      POSTGRES_USER: C24_eventhub_user
+      POSTGRES_PASSWORD: C24_eventhub_password
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18+ images expect the volume at /var/lib/postgresql
+      - C24_eventhub_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U C24_eventhub_user -d C24_eventhub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  C24_eventhub_pgdata:
