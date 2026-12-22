@@ -19,9 +19,20 @@ class Event(models.Model):
 
     class Meta:
         ordering = ['date', 'id']
+        # constraints = [
+        #     models.CheckConstraint(condition=Q(available_seats__lte=F('total_seats')), name='event_available_lte_total'),
+        # ]
+
         constraints = [
-            models.CheckConstraint(condition=Q(available_seats__lte=F('total_seats')), name='event_available_lte_total'),
+            models.CheckConstraint(
+                condition=Q(total_seats__gte=1), name="event_total_seats_gte_one"
+            ),
+            models.CheckConstraint(
+                condition=Q(available_seats__lte=F("total_seats")),
+                name="event_available_lte_total",
+            ),
         ]
+
         indexes = [
             models.Index(fields=['status', 'date'], name='event_status_date_idx'),
             models.Index(fields=['venue'], name='event_venue_idx'),
