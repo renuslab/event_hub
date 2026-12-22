@@ -19,7 +19,8 @@ services:
       # Postgres 18+ images expect the volume at /var/lib/postgresql
       - C24_eventhub_pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U C24_eventhub_user -d C24_eventhub"]
+      #test: ["CMD-SHELL", "pg_isready -U C24_eventhub_user -d C24_eventhub"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 10
