@@ -1,7 +1,8 @@
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import path, include
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/', include('events.urls')),
+    path("admin/", admin.site.urls),
+    # EventHub API endpoints
+    path("api/", include("events.urls")),
 ]
